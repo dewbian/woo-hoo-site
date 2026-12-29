@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 교체 필요: 전시 제목, 기간, 장소, 작품 사진·설명 (지금은 샘플) -->
+<title>꽃잎이 머무는 자리 | 송혜영 개인전</title>
+<meta name="description" content="송혜영 개인전 《꽃잎이 머무는 자리》 벚꽃 작품 소개">
+<meta name="theme-color" content="#2b1a22">
+<!--
+  [사용 안내]
+  1. "교체 필요"를 검색하면 바꿔야 할 곳이 모두 나옵니다.
+  2. QR 코드 주소: https://woo-hoo.kr/shy_1.html#artwork-1 → 1번 작품 (5번까지)
+  3. 작품 사진 넣기: <div class="paint paint-1"></div> 를
+     <img class="paint" src="사진파일.jpg" alt="작품 설명"> 으로 바꾸세요.
+  4. 배경 사진 넣기: body::before 의 background에 url("배경.jpg") 를 추가하면
+     진짜 벚꽃 사진이 배경으로 깔립니다.
+-->
+<style>
+  :root{
+    --ink:#241a1e; --soft:#7a656d; --pink:#e58aa5; --pink-deep:#c75b7f;
+    --grad:linear-gradient(90deg,#b07cc6,#e58aa5);
+    --serif:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,Batang,Georgia,serif;
+    --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%}
+  html:focus-within{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);color:var(--ink);font-size:17px;line-height:1.85;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+    background:#f7eef1;overflow-x:hidden;
+  }
+  /* ── 배경 이미지: 벚꽃 그라데이션 + 흐린 꽃잎 패턴 (사진으로 교체 가능) ── */
+  body::before{
+    content:"";position:fixed;inset:-12% 0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(60% 45% at 15% 10%, rgba(255,205,222,.85), transparent 70%),
+      radial-gradient(55% 40% at 88% 22%, rgba(244,168,193,.75), transparent 70%),
+      radial-gradient(70% 55% at 50% 85%, rgba(255,226,235,.9), transparent 75%),
+      radial-gradient(40% 30% at 75% 70%, rgba(214,140,170,.55), transparent 70%),
+      linear-gradient(165deg,#3a2230 0%,#6d3a4f 26%,#c98aa3 52%,#f3d9e2 78%,#fdf6f8 100%);
+    transform:translateY(var(--par,0px));will-change:transform;
+  }
+  body::after{ /* 흐린 꽃잎 점 패턴 */
+    content:"";position:fixed;inset:-12% 0;z-index:-1;pointer-events:none;opacity:.5;filter:blur(1.5px);
+    background-image:
+      radial-gradient(ellipse 26px 16px at 12% 18%, rgba(255,235,242,.9), transparent 70%),
+      radial-gradient(ellipse 20px 13px at 82% 12%, rgba(255,214,228,.85), transparent 70%),
+      radial-gradient(ellipse 30px 18px at 68% 38%, rgba(255,240,246,.8), transparent 70%),
+      radial-gradient(ellipse 18px 12px at 25% 55%, rgba(250,205,222,.8), transparent 70%),
+      radial-gradient(ellipse 24px 15px at 90% 66%, rgba(255,232,240,.85), transparent 70%),
+      radial-gradient(ellipse 16px 11px at 45% 80%, rgba(252,218,231,.8), transparent 70%),
+      radial-gradient(ellipse 22px 14px at 8% 88%, rgba(255,238,244,.85), transparent 70%);
+    transform:translateY(var(--par2,0px));will-change:transform;
+  }
+  a{color:inherit}
+  a:focus-visible{outline:2px solid var(--pink-deep);outline-offset:4px}
+  h1,h2,h3{font-weight:400;line-height:1.3;text-wrap:balance}
+  .wrap{width:min(100% - 40px,1120px);margin-inline:auto}
+  section{padding:100px 0}
+  .label{font-family:var(--sans);font-size:12px;letter-spacing:.35em;text-transform:uppercase;opacity:.85}
+  .sec-title{font-size:clamp(28px,4.5vw,40px);margin:10px 0 14px}
+  .sec-title::after{content:"";display:block;width:70px;height:3px;border-radius:2px;background:var(--grad);margin-top:16px}
+
+  /* ── 유리 카드 ── */
+  .glass{
+    background:rgba(255,255,255,.10);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.35);border-radius:20px;
+    box-shadow:0 18px 50px rgba(60,20,40,.18);
+  }
+  .glass-light{
+    background:rgba(255,255,255,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.75);border-radius:20px;
+    box-shadow:0 18px 50px rgba(120,60,85,.14);
+  }
+
+  /* ── 히어로 ── */
+  .hero{min-height:100svh;display:flex;align-items:center;position:relative;color:#fff;padding:110px 0 90px}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(30,14,22,.55),rgba(30,14,22,.12) 60%,transparent)}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(44px,9vw,84px);line-height:1.15;margin:16px 0 18px;text-shadow:0 4px 30px rgba(40,10,25,.35)}
+  .hero .intro{max-width:520px;font-size:18px;color:rgba(255,255,255,.92)}
+  .hero .when{margin-top:22px;font-family:var(--sans);font-size:15px;letter-spacing:.06em;color:rgba(255,255,255,.9)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .btn{font-family:var(--sans);font-size:15px;text-decoration:none;padding:13px 28px;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s}
+  .btn-main{background:#fff;color:#8a3a57;font-weight:600}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(60,20,40,.3)}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+  .hero-card{position:absolute;right:max(20px,calc((100% - 1120px)/2));bottom:44px;padding:22px 26px;max-width:320px;color:#fff}
+  .hero-card .label{color:#ffd9e6}
+  .hero-card h3{font-size:21px;margin:8px 0 6px}
+  .hero-card p{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.9)}
+  @media(max-width:820px){.hero-card{position:static;margin-top:44px;max-width:none}}
+
+  /* ── 명암 교대 섹션 ── */
+  .sec-light{background:rgba(250,246,248,.88);backdrop-filter:blur(6px)}
+  .sec-dark{color:#fff;background:linear-gradient(180deg,rgba(43,24,35,.55),rgba(43,24,35,.72))}
+  .sec-white{background:rgba(255,255,255,.92)}
+  .sec-dark .soft{color:rgba(255,255,255,.85)}
+  .soft{color:var(--soft)}
+  .lead{max-width:680px;font-size:18px}
+
+  /* ── 카드 3열 ── */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{padding:30px 28px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(90,40,65,.22)}
+  .card:hover::before{transform:scaleX(1)}
+  .card .tag{font-family:var(--sans);font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--pink-deep)}
+  .card h3{font-size:23px;margin:10px 0 10px}
+  .card p{font-size:15.5px;line-height:1.8}
+  .card .paint{width:100%;aspect-ratio:4/3;border-radius:14px;margin-bottom:20px;object-fit:cover;display:block}
+
+  /* 작품 샘플 그림 (사진으로 교체) */
+  .paint-1{background:radial-gradient(70% 60% at 30% 25%,#ffeef4,transparent),linear-gradient(150deg,#f6c9d8,#e58aa5 60%,#c75b7f)}
+  .paint-2{background:radial-gradient(60% 55% at 72% 20%,#fff5f8,transparent),linear-gradient(160deg,#f9dbe5,#eba9c0 55%,#d4789b)}
+  .paint-3{background:radial-gradient(55% 60% at 40% 80%,#ffe9f0,transparent),linear-gradient(140deg,#eeb7cb,#d985a6 60%,#a94e6e)}
+  .paint-4{background:radial-gradient(65% 50% at 60% 15%,#fff8ea,transparent),linear-gradient(155deg,#f7d3c4,#ecab9d 55%,#cf7f76)}
+  .paint-5{background:radial-gradient(50% 45% at 70% 25%,#f3d9e8,transparent),linear-gradient(165deg,#4a2c42,#7a4460 55%,#b06a87)}
+
+  /* ── 작품 상세 ── */
+  .work{padding:70px 0;scroll-margin-top:20px}
+  .work-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:38px}
+  @media(max-width:820px){.work-inner{grid-template-columns:1fr;padding:24px}}
+  .work figure .paint{width:100%;aspect-ratio:4/5;border-radius:14px;object-fit:cover;display:block;transition:transform .5s,filter .5s}
+  .work figure:hover .paint{transform:scale(1.015);filter:brightness(1.05)}
+  .work .no{font-family:var(--sans);font-size:12px;letter-spacing:.35em;color:var(--pink-deep)}
+  .work h3{font-size:clamp(26px,4vw,36px);margin:10px 0 14px}
+  .work .facts{font-family:var(--sans);font-size:14px;line-height:1.9;color:var(--soft);margin:18px 0;padding-top:16px;border-top:1px solid rgba(199,91,127,.25)}
+  .nav-icons{display:flex;gap:22px;margin-top:26px}
+  .nav-icons a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;font-family:var(--sans);font-size:12px;color:var(--soft)}
+  .nav-icons .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.65);border:1px solid rgba(229,138,165,.55);color:var(--pink-deep);transition:transform .25s,background .25s,color .25s}
+  .nav-icons a:hover .ic{transform:translateY(-3px);background:var(--pink);color:#fff}
+  .nav-icons svg{width:24px;height:24px}
+
+  /* ── 화가 소개 / 전시 정보 ── */
+  .artist{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+  @media(max-width:820px){.artist{grid-template-columns:1fr}}
+  .portrait{aspect-ratio:4/5;border-radius:20px;background:radial-gradient(60% 50% at 35% 22%,#fff2f6,transparent),linear-gradient(160deg,#f2c4d4,#d98cab 60%,#a95a7c);box-shadow:0 24px 60px rgba(90,40,65,.25)}
+  .insta{display:inline-block;margin-top:18px;font-family:var(--sans);font-size:15px;color:var(--pink-deep);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+  dl.info{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px;margin-top:44px}
+  @media(max-width:640px){dl.info{grid-template-columns:1fr}}
+  dl.info dt{font-family:var(--sans);font-size:12px;letter-spacing:.3em;color:var(--pink-deep);margin-bottom:6px}
+  dl.info dd{font-size:17px}
+  footer{padding:56px 0 70px;text-align:center;font-family:var(--sans);font-size:13.5px;color:rgba(255,255,255,.9);background:linear-gradient(180deg,transparent,rgba(43,24,35,.6))}
+
+  /* ── 스크롤 등장 ── */
+  .rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .rise.in{opacity:1;transform:none}
+  .cards .card:nth-child(2){transition-delay:.1s}
+  .cards .card:nth-child(3){transition-delay:.2s}
+  .hero .rise{transition-duration:.9s}
+
+  /* ── 꽃잎 ── */
+  .petal{position:fixed;top:-4vh;z-index:5;pointer-events:none;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffe3ee,#f4a9c3);opacity:.85;animation:fall linear infinite}
+  @keyframes fall{
+    0%{transform:translate(0,-4vh) rotate(0deg)}
+    25%{transform:translate(3.5vw,26vh) rotate(120deg)}
+    50%{transform:translate(-2.5vw,54vh) rotate(210deg)}
+    75%{transform:translate(3vw,80vh) rotate(300deg)}
+    100%{transform:translate(-1vw,108vh) rotate(390deg)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .petal{display:none}
+    .rise{opacity:1;transform:none;transition:none}
+    html:focus-within{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- 히어로 -->
+<header class="hero">
+  <div class="wrap">
+    <p class="label rise">Song Hyeyoung · Solo Exhibition</p>
+    <!-- 교체 필요: 전시 제목, 기간, 장소 -->
+    <h1 class="rise">꽃잎이<br>머무는 자리</h1>
+    <p class="intro rise">벚꽃이 피고 지는 짧은 봄, 그 찰나의 빛과 마음을 캔버스에 담았습니다. 다섯 점의 작품이 봄의 시작부터 끝까지를 따라갑니다.</p>
+    <p class="when rise">2027년 3월 5일 – 3월 28일 · 샘플갤러리, 서울</p>
+    <div class="btns rise">
+      <a class="btn btn-main" href="#works">작품 보기</a>
+      <a class="btn btn-ghost" href="#artist">화가 소개</a>
+    </div>
+  </div>
+  <aside class="hero-card glass rise">
+    <p class="label">Now Showing</p>
+    <h3>《꽃잎이 머무는 자리》</h3>
+    <p>작품 옆 QR 코드를 찍으면 각 작품의 설명으로 바로 이동합니다.</p>
+  </aside>
+</header>
+
+<!-- 화가 소개 (밝은 배경) -->
+<section class="sec-light" id="artist">
+  <div class="wrap artist">
+    <div class="portrait rise" role="img" aria-label="송혜영 화가 프로필 사진 자리"></div>
+    <div class="rise">
+      <p class="label" style="color:var(--pink-deep)">Artist</p>
+      <h2 class="sec-title">송혜영</h2>
+      <!-- 교체 필요: 화가 소개 문구 -->
+      <p class="lead">봄의 색을 그리는 화가입니다. 벚꽃 아래를 걷다 문득 멈춰 서게 되는 순간들 — 빛에 스치는 꽃잎, 바람에 흩날리는 분홍 — 을 오래 바라보고 그림으로 옮깁니다.</p>
+      <p class="soft" style="margin-top:16px">이번 전시에서는 꽃봉오리가 맺히는 순간부터 밤에 조용히 지는 꽃까지, 한 계절의 흐름을 다섯 점에 담았습니다.</p>
+      <a class="insta" href="https://www.instagram.com/cherryblossom_202604" target="_blank" rel="noopener">인스타그램 @cherryblossom_202604</a>
+    </div>
+  </div>
+</section>
+
+<!-- 전시 소개 (어두운 배경 + 유리 카드) -->
+<section class="sec-dark">
+  <div class="wrap">
+    <p class="label rise" style="color:#ffd9e6">Exhibition</p>
+    <h2 class="sec-title rise">전시 소개</h2>
+    <!-- 교체 필요: 전시 소개 문구 -->
+    <p class="lead rise">벚꽃은 일주일 남짓 피었다 집니다. 짧아서 더 선명하게 남는 그 시간을, 이번 전시는 다섯 장면으로 나눠 보여줍니다.</p>
+    <div class="cards">
+      <article class="card glass rise">
+        <p class="tag">Scene 01</p>
+        <h3>피어나는 봄</h3>
+        <p>꽃봉오리가 터지고 꽃길이 열리는, 봄의 시작을 담은 작품들입니다.</p>
+      </article>
+      <article class="card glass rise">
+        <p class="tag">Scene 02</p>
+        <h3>머무는 빛</h3>
+        <p>가지 사이로, 한낮의 꽃그늘 아래로 스며드는 빛의 결을 따라갑니다.</p>
+      </article>
+      <article class="card glass rise">
+        <p class="tag">Scene 03</p>
+        <h3>지는 아름다움</h3>
+        <p>밤에 조용히 떨어지는 꽃잎처럼, 끝맺음의 아름다움을 그립니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 작품 목록 (흰 배경, 작품 이미지 카드) -->
+<section class="sec-white" id="works">
+  <div class="wrap">
+    <p class="label rise" style="color:var(--pink-deep)">Works</p>
+    <h2 class="sec-title rise">작품 다섯 점</h2>
+    <p class="soft rise">작품을 누르면 설명으로 이동합니다. 전시장에서는 작품 옆 QR 코드를 찍어주세요.</p>
+    <div class="cards">
+      <a class="card glass-light rise" href="#artwork-1" style="text-decoration:none">
+        <div class="paint paint-1" role="img" aria-label="첫 꽃봉오리 작품 이미지 자리"></div>
+        <p class="tag">No. 01</p><h3>첫 꽃봉오리</h3><p class="soft">2026 · 캔버스에 아크릴</p>
+      </a>
+      <a class="card glass-light rise" href="#artwork-2" style="text-decoration:none">
+        <div class="paint paint-2" role="img" aria-label="꽃길 아래에서 작품 이미지 자리"></div>
+        <p class="tag">No. 02</p><h3>꽃길 아래에서</h3><p class="soft">2026 · 캔버스에 유채</p>
+      </a>
+      <a class="card glass-light rise" href="#artwork-3" style="text-decoration:none">
+        <div class="paint paint-3" role="img" aria-label="가지 사이로 작품 이미지 자리"></div>
+        <p class="tag">No. 03</p><h3>가지 사이로</h3><p class="soft">2026 · 캔버스에 아크릴</p>
+      </a>
+      <a class="card glass-light rise" href="#artwork-4" style="text-decoration:none">
+        <div class="paint paint-4" role="img" aria-label="한낮의 꽃그늘 작품 이미지 자리"></div>
+        <p class="tag">No. 04</p><h3>한낮의 꽃그늘</h3><p class="soft">2026 · 캔버스에 유채</p>
+      </a>
+      <a class="card glass-light rise" href="#artwork-5" style="text-decoration:none">
+        <div class="paint paint-5" role="img" aria-label="밤에 지는 꽃 작품 이미지 자리"></div>
+        <p class="tag">No. 05</p><h3>밤에 지는 꽃</h3><p class="soft">2026 · 캔버스에 아크릴</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 작품 상세 (QR 앵커) -->
+<div class="sec-light">
+  <div class="wrap">
+
+    <article class="work" id="artwork-1">
+      <div class="work-inner glass-light rise">
+        <figure><div class="paint paint-1" role="img" aria-label="첫 꽃봉오리 작품 이미지 자리"></div></figure>
+        <div>
+          <p class="no">ARTWORK 01 / 05</p>
+          <h3>첫 꽃봉오리</h3>
+          <!-- 교체 필요: 작품 설명 -->
+          <p>아직 터지지 않은 봉오리 끝에 봄이 맺혀 있습니다. 시작 직전의 설렘을 연분홍 한 겹으로 담았습니다.</p>
+          <p class="facts">2026<br>캔버스에 아크릴<br>90 × 90 cm</p>
+          <nav class="nav-icons" aria-label="작품 이동">
+            <a href="#works" aria-label="작품 목록으로"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>목록</a>
+            <a href="#artwork-2" aria-label="다음 작품: 꽃길 아래에서"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>다음 작품</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="artwork-2">
+      <div class="work-inner glass-light rise">
+        <figure><div class="paint paint-2" role="img" aria-label="꽃길 아래에서 작품 이미지 자리"></div></figure>
+        <div>
+          <p class="no">ARTWORK 02 / 05</p>
+          <h3>꽃길 아래에서</h3>
+          <p>만개한 벚꽃 터널 아래를 걷는 기분. 머리 위로 쏟아지는 분홍빛을 올려다보는 시선으로 그렸습니다.</p>
+          <p class="facts">2026<br>캔버스에 유채<br>125 × 200 cm</p>
+          <nav class="nav-icons" aria-label="작품 이동">
+            <a href="#works" aria-label="작품 목록으로"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>목록</a>
+            <a href="#artwork-3" aria-label="다음 작품: 가지 사이로"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>다음 작품</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="artwork-3">
+      <div class="work-inner glass-light rise">
+        <figure><div class="paint paint-3" role="img" aria-label="가지 사이로 작품 이미지 자리"></div></figure>
+        <div>
+          <p class="no">ARTWORK 03 / 05</p>
+          <h3>가지 사이로</h3>
+          <p>어두운 가지 사이로 비치는 봄 하늘. 꽃과 가지, 빛과 그늘의 대비가 이 그림의 중심입니다.</p>
+          <p class="facts">2026<br>캔버스에 아크릴<br>100 × 100 cm</p>
+          <nav class="nav-icons" aria-label="작품 이동">
+            <a href="#works" aria-label="작품 목록으로"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>목록</a>
+            <a href="#artwork-4" aria-label="다음 작품: 한낮의 꽃그늘"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>다음 작품</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="artwork-4">
+      <div class="work-inner glass-light rise">
+        <figure><div class="paint paint-4" role="img" aria-label="한낮의 꽃그늘 작품 이미지 자리"></div></figure>
+        <div>
+          <p class="no">ARTWORK 04 / 05</p>
+          <h3>한낮의 꽃그늘</h3>
+          <p>햇살이 가장 따뜻한 시간, 꽃그늘 아래 앉아 쉬는 오후의 온도를 담았습니다.</p>
+          <p class="facts">2026<br>캔버스에 유채<br>120 × 120 cm</p>
+          <nav class="nav-icons" aria-label="작품 이동">
+            <a href="#works" aria-label="작품 목록으로"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>목록</a>
+            <a href="#artwork-5" aria-label="다음 작품: 밤에 지는 꽃"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>다음 작품</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="artwork-5">
+      <div class="work-inner glass-light rise">
+        <figure><div class="paint paint-5" role="img" aria-label="밤에 지는 꽃 작품 이미지 자리"></div></figure>
+        <div>
+          <p class="no">ARTWORK 05 / 05</p>
+          <h3>밤에 지는 꽃</h3>
+          <p>어둠 속에서 조용히 떨어지는 꽃잎. 봄의 마지막 장면이자, 다음 봄을 기다리는 마음입니다.</p>
+          <p class="facts">2026<br>캔버스에 아크릴<br>90 × 130 cm</p>
+          <nav class="nav-icons" aria-label="작품 이동">
+            <a href="#works" aria-label="작품 목록으로"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>목록</a>
+            <a href="#artwork-1" aria-label="첫 작품: 첫 꽃봉오리"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></span>첫 작품</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<!-- 전시 정보 (흰 배경) -->
+<section class="sec-white">
+  <div class="wrap">
+    <p class="label rise" style="color:var(--pink-deep)">Visit</p>
+    <h2 class="sec-title rise">전시 정보</h2>
+    <!-- 교체 필요: 기간, 시간, 장소, 관람료, 문의 (모두 샘플) -->
+    <dl class="info rise">
+      <div><dt>기간</dt><dd>2027년 3월 5일(금) – 3월 28일(일)</dd></div>
+      <div><dt>관람 시간</dt><dd>오전 10시 – 오후 6시 (월요일 휴관)</dd></div>
+      <div><dt>장소</dt><dd>샘플갤러리 1층<br>서울시 ○○구 ○○로 00</dd></div>
+      <div><dt>관람료</dt><dd>무료</dd></div>
+      <div><dt>문의</dt><dd><a href="https://www.instagram.com/cherryblossom_202604" target="_blank" rel="noopener">인스타그램 @cherryblossom_202604</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>© 2027 송혜영. 작품 이미지의 무단 사용을 금합니다.</footer>
+
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 스크롤 등장 */
+  var els = document.querySelectorAll('.rise');
+  if (reduced || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .12 });
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  if (reduced) return;
+
+  /* 배경 패럴랙스: 스크롤보다 느리게 따라오기 */
+  var ticking = false;
+  addEventListener('scroll', function(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var y = scrollY;
+      document.body.style.setProperty('--par',  (y * .08) + 'px');
+      document.body.style.setProperty('--par2', (y * .14) + 'px');
+      ticking = false;
+    });
+  }, { passive: true });
+
+  /* 꽃잎 흩날리기 (휴대폰은 적게) */
+  var n = innerWidth < 640 ? 12 : 22;
+  for (var i = 0; i < n; i++) {
+    var p = document.createElement('span');
+    p.className = 'petal';
+    var s = 7 + Math.random() * 11;
+    p.style.width = s + 'px';
+    p.style.height = (s * .72) + 'px';
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.opacity = .45 + Math.random() * .45;
+    p.style.animationDuration = (11 + Math.random() * 10) + 's';
+    p.style.animationDelay = (-Math.random() * 18) + 's';
+    document.body.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
